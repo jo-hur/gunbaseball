@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>군베이스볼</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="군베이스볼">
+<meta name="theme-color" content="#1d2547">
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1d2547;color:#fff;font-family:sans-serif;text-align:center}img{width:120px;border-radius:24px}a{color:#fff;margin-top:18px;font-size:18px}</style>
+</head><body>
+<img src="icon-192.png" alt="">
+<p>군베이스볼 팀 앱으로 이동 중…</p>
+<a id="go" href="https://script.google.com/macros/s/AKfycbzzLd36mlo4m-b4x4HCjUeBbq244i0nzuwD9LgN521NEQMGkAsy2GMdikId5-xrynl9HQ/exec">바로 열기</a>
+<script>
+/* 홈 화면 아이콘으로 열었을 때는 바로 이동. 처음 방문(브라우저)일 때는 잠깐 머물러서 '홈 화면에 추가'를 할 수 있게 해요 */
+var app='https://script.google.com/macros/s/AKfycbzzLd36mlo4m-b4x4HCjUeBbq244i0nzuwD9LgN521NEQMGkAsy2GMdikId5-xrynl9HQ/exec',q=location.search.replace(/^\?/,'');if(q)app+='?'+q;document.getElementById('go').href=app;
+var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone||/[?&]go=1/.test(location.search))location.replace(app);
+else document.querySelector('p').innerHTML='브라우저 메뉴에서 <b>홈 화면에 추가</b>를 누르면<br>군베이스볼 아이콘이 생겨요.<br>아이콘으로 열면 앱으로 바로 이동해요.';
+</script>
+</body></html>
