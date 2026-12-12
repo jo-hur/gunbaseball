@@ -1,0 +1,23 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>군베이스볼 · 카톡으로 보내기</title><link rel="icon" href="icon-192.png?v=2">
+<style>body{margin:0;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#1d2547;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 18px;box-sizing:border-box}
+img{width:84px;height:84px;border-radius:50%}h1{font-size:20px;margin:12px 0 4px}p{margin:6px 0;color:#cfd3e6;text-align:center}
+textarea{width:100%;max-width:520px;min-height:220px;border-radius:12px;border:0;padding:12px;font:inherit;font-size:15px;box-sizing:border-box;margin:12px 0}
+button,a.b{display:block;width:100%;max-width:520px;min-height:56px;border:0;border-radius:14px;font:inherit;font-size:18px;font-weight:700;margin:6px 0;cursor:pointer;text-align:center;line-height:56px;text-decoration:none;box-sizing:border-box}
+.k{background:#fee500;color:#191919}.g{background:#ffffff22;color:#fff}#msg{min-height:1.4em;color:#fee500}</style></head>
+<body><img src="icon-192.png?v=2" alt=""><h1>카톡으로 보내기</h1><p>아래 버튼 → <b>카카오톡</b> → 보낼 단톡방을 고르세요.</p>
+<textarea id="t"></textarea>
+<button class="k" id="share">💬 카카오톡으로 보내기</button>
+<button class="g" id="copy">복사하고 카카오톡 열기</button>
+<p id="msg"></p>
+<script>
+var t=document.getElementById('t'),m=document.getElementById('msg');
+try{t.value=decodeURIComponent(location.hash.slice(1))}catch(e){t.value=location.hash.slice(1)}
+if(!t.value)t.value='보낼 내용이 없어요. 앱에서 다시 눌러 주세요.';
+function copyIt(){t.select();try{return navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy');return Promise.resolve()}}
+document.getElementById('share').onclick=function(){
+  if(navigator.share){navigator.share({text:t.value}).then(function(){m.textContent='보냈어요. 이 창은 닫아도 돼요.'}).catch(function(e){if(e&&e.name!=='AbortError')m.textContent='공유 창을 못 열었어요. 아래 "복사하고 카카오톡 열기"를 눌러 주세요.'})}
+  else{m.textContent='이 브라우저는 공유 창이 없어요. 아래 "복사하고 카카오톡 열기"를 눌러 주세요.'}
+};
+document.getElementById('copy').onclick=function(){copyIt().then(function(){m.textContent='복사했어요. 카톡 단톡방에 붙여넣기 하세요.';setTimeout(function(){location.href='kakaotalk://launch'},400)},function(){m.textContent='위 내용을 길게 눌러 복사해 주세요.'})};
+</script></body></html>
